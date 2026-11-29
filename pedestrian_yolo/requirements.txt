@@ -1,0 +1,23 @@
+# 核心依赖（与 conda 环境 yolo11 一致，2026-11-19 锁定）
+# 注意：torch 需为 CUDA 12.x 构建以使用兼容的 NVIDIA GPU
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+torch==2.14.0
+torchvision==0.29.0
+ultralytics==8.4.156
+
+# 数据处理与评价
+numpy==2.4.6
+opencv-python==5.0.0.93
+pillow==12.3.0
+PyYAML==6.0.3
+
+# 可视化与统计
+matplotlib==3.11.2
+pandas
+scipy
+seaborn
+
+# 工具
+tqdm
+psutil==7.2.2
+requests==2.34.2

@@ -1,0 +1,99 @@
+# ============================================================
+# 基线配置：YOLO11s 行人检测（Penn-Fudan，单类 person）
+# 对应提纲 4.1 节的三级基线 B0 / B1 / B2
+# ============================================================
+
+project:
+  name: pedestrian_yolo
+  # 真实路径含中文，训练统一走 ASCII 联接（Windows cv2 限制）
+  real_root: .
+  ascii_root: E:/ped_yolo
+
+model:
+  arch: yolo11s
+  weights: weights/yolo11s.pt
+  params_m: 9.46
+  single_cls: true          # 全部类别映射为 person
+  num_classes: 1
+
+data:
+  dataset: PennFudanPed
+  yaml_template: data/processed/fold{fold}.yaml
+  folds: 5
+  seed: 42
+  # 标注层级（本项目重要发现）
+  annotation_tiers:
+    original: 345           # 原始标注，高度几乎全在 [180,390]
+    added: 78               # 补标的小目标/重度遮挡，高度 min=19
+    total: 423
+  stats_file: data/processed/stats.json
+
+# ------------------------------------------------------------
+# 三级基线：用于暴露 COCO 预训练特征迁移到本场景的域偏移
+# ------------------------------------------------------------
+baselines:
+  B0_zero_shot:
+    desc: COCO 权重直接推理，不微调
+    train: false
+    imgsz: 640
+    conf: 0.25
+
+  B1_finetune:
+    desc: 在训练折上微调
+    train: true
+    imgsz: 640
+    epochs: 100
+    batch: 16               # GPU(8GB) 建议 16；CPU 用 4
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    warmup_epochs: 3.0
+    patience: 30
+    seed: 0
+
+  B2_finetune_hires:
+    desc: 微调 + 高分辨率（最简单的小目标对策，作为路线 A 的参照点）
+    train: true
+    imgsz: 1280
+    epochs: 100
+    batch: 8                # 8GB 显存下 1280 建议 4~8
+    patience: 30
+    seed: 0
+
+# ------------------------------------------------------------
+# 评价协议（对应提纲 3.5 节）
+# ------------------------------------------------------------
+eval:
+  match_iou: 0.5            # 主指标
+  match_iou_range: [0.5, 0.95]
+  conf_sweep: [0.10, 0.25, 0.50]   # T3 敏感性：漏检率高度依赖工作阈值
+  candidate_conf: 0.01      # 低阈值候选集，用于 T1-T4 分型
+  fppi_points: [0.01, 0.1, 1.0]    # MR-FPPI 曲线的 FPPI 采样点
+  bootstrap_n: 1000         # 图像级重采样次数
+  seeds: [0, 1, 2]          # 多随机种子估计方差
+
+# ------------------------------------------------------------
+# 漏检分型（对应提纲 4.3 节 T1-T4）
+# ------------------------------------------------------------
+error_taxonomy:
+  T1_complete_miss:
+    rule: "max IoU(gt, candidate) < 0.1"
+  T2_localization:
+    rule: "0.1 <= max IoU < 0.5"
+    subtypes: [center_shift, scale_mismatch, aspect_mismatch]
+  T3_low_confidence:
+    rule: "max IoU >= 0.5 but score < working_threshold"
+  T4_nms_suppressed:
+    rule: "score >= working_threshold and present pre-NMS but absent post-NMS"
+    note: 需 hook 检测头 NMS 前输出
+
+# ------------------------------------------------------------
+# 环境（无 GPU 时自动降级）
+# ------------------------------------------------------------
+runtime:
+  device: auto              # auto | 0 | cpu
+  cpu_threads: 8
+  workers_gpu: 8
+  workers_cpu: 0
+  # 外接 RTX 3070（Ampere sm_86, 8GB）就绪后无需改任何配置，
+  # device: auto 会自动切到 GPU

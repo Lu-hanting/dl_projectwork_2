@@ -1,0 +1,18 @@
+# External references and generated experiment artifacts
+/02_文献/
+/03_报告/qa_*/
+/pedestrian_yolo/data/raw/
+/pedestrian_yolo/data/citypersons/
+/pedestrian_yolo/data/processed/images/
+/pedestrian_yolo/data/processed/lists/
+/pedestrian_yolo/data/processed/*.yaml
+/pedestrian_yolo/weights/
+/pedestrian_yolo/runs/
+/pedestrian_yolo/logs/
+__pycache__/
+*.py[cod]
+*.cache
+~$*
+*.tmp
+.env
+.env.*
