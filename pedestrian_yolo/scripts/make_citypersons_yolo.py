@@ -42,16 +42,19 @@ from src.data.citypersons import load_prepared  # noqa: E402
 
 
 def make_junction(link: Path, target: Path) -> None:
-    """建 Windows 目录联接（无需管理员权限）。已存在则跳过。"""
+    """建目录软链（Linux）或目录联接（Windows）。已存在则跳过。"""
     if link.exists() or link.is_symlink():
         return
     link.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(
-        ["cmd", "/c", "mklink", "/J", str(link), str(target)],
-        capture_output=True, text=True,
-    )
-    if r.returncode != 0:
-        raise RuntimeError(f"建联接失败 {link} -> {target}: {r.stdout} {r.stderr}")
+    if sys.platform == "win32":
+        r = subprocess.run(
+            ["cmd", "/c", "mklink", "/J", str(link), str(target)],
+            capture_output=True, text=True,
+        )
+        if r.returncode != 0:
+            raise RuntimeError(f"建联接失败 {link} -> {target}: {r.stdout} {r.stderr}")
+    else:
+        link.symlink_to(target.resolve(), target_is_directory=True)
 
 
 def main():
