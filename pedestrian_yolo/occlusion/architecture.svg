@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">YOLO11s 遮挡感知双框监督</title>
+  <desc id="desc">输入经过 11 个主干模块和 12 个特征融合模块，生成 P3、P4、P5。原检测头输出完整框和分类分数。训练时三个额外卷积输出可见框，完整框预测同时用于 RepGT 和 RepBox。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5L0 9Z" fill="#315f77"/>
+    </marker>
+    <marker id="train-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L9 4.5L0 9Z" fill="#a85424"/>
+    </marker>
+    <style>
+      text{font-family:'Noto Sans CJK SC','Microsoft YaHei','PingFang SC',Arial,sans-serif;fill:#18344a}
+      .title{font-size:37px;font-weight:700}.sub{font-size:18px;fill:#4c6372}
+      .head{font-size:21px;font-weight:700}.small{font-size:15px;fill:#435c6d}
+      .box{fill:#fff;stroke:#a6bfcd;stroke-width:1.5}.feature{fill:#edf7fa;stroke:#8cbac4;stroke-width:1.5}
+      .training{fill:#fff6ec;stroke:#d7a384;stroke-width:1.5}.training-text{fill:#8b411d}
+      .edge{stroke:#315f77;stroke-width:2.3;fill:none;marker-end:url(#arrow)}
+      .train-edge{stroke:#a85424;stroke-width:2.1;stroke-dasharray:6 5;fill:none;marker-end:url(#train-arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="20" fill="#f3f7fa"/>
+  <text x="42" y="62" class="title">YOLO11s 遮挡感知双框监督</text>
+  <text x="44" y="97" class="sub">原检测器 24 个配置模块，训练增加 3 个可见框回归卷积</text>
+
+  <rect class="box" x="42" y="192" width="142" height="104" rx="12"/>
+  <text x="61" y="232" class="head">输入图像</text>
+  <text x="61" y="261" class="small">640 × 640</text>
+
+  <rect class="box" x="213" y="185" width="187" height="118" rx="12"/>
+  <text x="231" y="221" class="head">Backbone</text>
+  <text x="231" y="250" class="small">11 个配置模块</text>
+  <text x="231" y="275" class="small">C3k2 · SPPF · C2PSA</text>
+
+  <rect class="box" x="432" y="185" width="185" height="118" rx="12"/>
+  <text x="450" y="221" class="head">PAN-FPN</text>
+  <text x="450" y="250" class="small">12 个配置模块</text>
+  <text x="450" y="275" class="small">上采样、下采样、拼接</text>
+
+  <rect class="feature" x="651" y="172" width="203" height="144" rx="12"/>
+  <text x="669" y="204" class="head">三尺度特征</text>
+  <text x="670" y="232" class="small">P3 · stride 8 · 128 通道</text>
+  <text x="670" y="258" class="small">P4 · stride 16 · 256 通道</text>
+  <text x="670" y="284" class="small">P5 · stride 32 · 512 通道</text>
+
+  <rect class="feature" x="916" y="133" width="241" height="104" rx="12"/>
+  <text x="936" y="173" class="head">Detect</text>
+  <text x="936" y="204" class="small">完整框与行人分类分数</text>
+
+  <rect class="training" x="916" y="282" width="241" height="104" rx="12"/>
+  <text x="936" y="320" class="head training-text">可见框回归</text>
+  <text x="936" y="351" class="small training-text">每尺度一个 1×1 卷积</text>
+
+  <path class="edge" d="M184 244H211"/>
+  <path class="edge" d="M400 244H430"/>
+  <path class="edge" d="M617 244H649"/>
+  <path class="edge" d="M854 232H881V186H914"/>
+  <path class="train-edge" d="M854 260H881V334H914"/>
+
+  <path class="train-edge" d="M1157 207H1178V456H1159"/>
+  <path class="train-edge" d="M1038 386V426"/>
+  <rect class="training" x="650" y="428" width="507" height="110" rx="12"/>
+  <text x="670" y="463" class="head training-text">训练损失</text>
+  <text x="670" y="492" class="small training-text">原检测损失 + 可见框 Smooth L1 + RepGT + RepBox</text>
+  <text x="670" y="518" class="small training-text">完整框与可见框来自同一行人，沿用原目标分配</text>
+
+  <path class="edge" d="M44 570H91"/>
+  <text x="102" y="576" class="small">推理路径</text>
+  <path class="train-edge" d="M230 570H278"/>
+  <text x="290" y="576" class="small">仅损失计算时执行</text>
+  <text x="652" y="576" class="small">B1 9,428,179 参数 · 改进三 9,431,775 参数</text>
+</svg>
