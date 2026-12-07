@@ -1,4 +1,15 @@
 # External references and generated experiment artifacts
+/02_参考文献/
+/03_论文报告及PPT/qa_*/
+/03_论文报告及PPT制作/qa_*/
+/05 pedestrian_yolo/data/raw/
+/05 pedestrian_yolo/data/citypersons/
+/05 pedestrian_yolo/data/processed/images/
+/05 pedestrian_yolo/data/processed/lists/
+/05 pedestrian_yolo/data/processed/*.yaml
+/05 pedestrian_yolo/weights/
+/05 pedestrian_yolo/runs/
+/05 pedestrian_yolo/logs/
 /02_文献/
 /03_报告/qa_*/
 /pedestrian_yolo/data/raw/

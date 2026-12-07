@@ -1,0 +1,88 @@
+{
+  "num_images": 170,
+  "num_instances": 423,
+  "persons_per_image": {
+    "1": 58,
+    "2": 40,
+    "3": 35,
+    "4": 17,
+    "5": 12,
+    "6": 5,
+    "7": 2,
+    "8": 1
+  },
+  "mean_persons_per_image": 2.488,
+  "box_height": {
+    "min": 19.0,
+    "max": 375.0,
+    "mean": 264.28,
+    "p05": 119.2,
+    "p25": 263.0,
+    "p50": 286.0,
+    "p75": 295.0,
+    "p95": 323.0
+  },
+  "box_width": {
+    "min": 5.0,
+    "max": 205.0,
+    "mean": 101.26
+  },
+  "sqrt_area": {
+    "min": 10.0,
+    "max": 270.9,
+    "p25": 148.5,
+    "p50": 169.1,
+    "p75": 190.0
+  },
+  "aspect_ratio_w_over_h": {
+    "mean": 0.381,
+    "p50": 0.364
+  },
+  "coco_scale_bins": {
+    "small_area_lt_32sq": 5,
+    "medium_32sq_to_96sq": 31,
+    "large_area_ge_96sq": 387
+  },
+  "official_claim_check": {
+    "claimed_height_range": [
+      180,
+      390
+    ],
+    "frac_within_180_390": 0.8913,
+    "frac_below_180": 0.1087,
+    "frac_above_390": 0.0
+  },
+  "mask_vs_annotation_mismatch": 2,
+  "image_sizes": {
+    "min": [
+      253,
+      311
+    ],
+    "max": [
+      1017,
+      581
+    ]
+  },
+  "mismatch_examples": [
+    {
+      "stem": "FudanPed00063",
+      "box": [
+        297,
+        54,
+        303,
+        73
+      ],
+      "best_iou": 0.8143
+    },
+    {
+      "stem": "FudanPed00063",
+      "box": [
+        305,
+        53,
+        310,
+        73
+      ],
+      "best_iou": 0.7937
+    }
+  ]
+}
