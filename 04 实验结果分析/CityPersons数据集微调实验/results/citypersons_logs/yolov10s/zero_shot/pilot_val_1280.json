@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "model": "weights/yolov10s.pt",
+    "imgsz": 1280,
+    "split": "val",
+    "tau": 0.25,
+    "cand": 0.01,
+    "n_images": 500,
+    "infer_seconds": 75.9,
+    "device": "1",
+    "verdict": "✅ 余量真实存在 → B 路线成立，继续推进",
+    "protocol": "eval_MR_multisetup.py (IoU 0.5, vis_ratio subsets, expFilter 1.25)",
+    "timestamp": "2026-12-03 12:16:34"
+  },
+  "metrics": {
+    "reasonable": {
+      "n_gt": 1579,
+      "recall": 0.8100063331222292,
+      "precision": 0.7770352369380316,
+      "miss_rate": 0.18999366687777075,
+      "fppi": 0.734,
+      "ap50": 0.8402949607640587,
+      "log_avg_mr": 0.4474361685451226,
+      "n_ignore": 665
+    },
+    "reasonable_small": {
+      "n_gt": 341,
+      "recall": 0.5630498533724341,
+      "precision": 0.47642679900744417,
+      "miss_rate": 0.436950146627566,
+      "fppi": 0.422,
+      "ap50": 0.4650720965152335,
+      "log_avg_mr": 0.6670865921600688,
+      "n_ignore": 436
+    },
+    "reasonable_occ_heavy": {
+      "n_gt": 733,
+      "recall": 0.27967257844474763,
+      "precision": 0.36936936936936937,
+      "miss_rate": 0.7203274215552524,
+      "fppi": 0.7,
+      "ap50": 0.2372767866111003,
+      "log_avg_mr": 0.8483498814801163,
+      "n_ignore": 1756
+    },
+    "all": {
+      "n_gt": 2875,
+      "recall": 0.5144347826086957,
+      "precision": 0.7821258593336858,
+      "miss_rate": 0.48556521739130437,
+      "fppi": 0.824,
+      "ap50": 0.5984394388910032,
+      "log_avg_mr": 0.6720554852630136,
+      "n_ignore": 481
+    }
+  },
+  "taxonomy": {
+    "reasonable": {
+      "n_gt": 1579,
+      "n_matched": 1279,
+      "n_miss": 300,
+      "miss_rate": 0.18999366687777075,
+      "counts": {
+        "T1_complete_miss": 25,
+        "T2_localization": 28,
+        "T3_low_confidence": 224,
+        "T4_nms_suppressed": 2,
+        "T5_match_ambiguity": 21
+      },
+      "ratios": {
+        "T1_complete_miss": 0.08333333333333333,
+        "T2_localization": 0.09333333333333334,
+        "T3_low_confidence": 0.7466666666666667,
+        "T4_nms_suppressed": 0.006666666666666667,
+        "T5_match_ambiguity": 0.07
+      }
+    },
+    "reasonable_small": {
+      "n_gt": 341,
+      "n_matched": 192,
+      "n_miss": 149,
+      "miss_rate": 0.436950146627566,
+      "counts": {
+        "T1_complete_miss": 23,
+        "T2_localization": 14,
+        "T3_low_confidence": 110,
+        "T4_nms_suppressed": 0,
+        "T5_match_ambiguity": 2
+      },
+      "ratios": {
+        "T1_complete_miss": 0.15436241610738255,
+        "T2_localization": 0.09395973154362416,
+        "T3_low_confidence": 0.738255033557047,
+        "T4_nms_suppressed": 0.0,
+        "T5_match_ambiguity": 0.013422818791946308
+      }
+    },
+    "reasonable_occ_heavy": {
+      "n_gt": 733,
+      "n_matched": 205,
+      "n_miss": 528,
+      "miss_rate": 0.7203274215552524,
+      "counts": {
+        "T1_complete_miss": 85,
+        "T2_localization": 173,
+        "T3_low_confidence": 264,
+        "T4_nms_suppressed": 2,
+        "T5_match_ambiguity": 4
+      },
+      "ratios": {
+        "T1_complete_miss": 0.16098484848484848,
+        "T2_localization": 0.32765151515151514,
+        "T3_low_confidence": 0.5,
+        "T4_nms_suppressed": 0.003787878787878788,
+        "T5_match_ambiguity": 0.007575757575757576
+      }
+    },
+    "all": {
+      "n_gt": 2875,
+      "n_matched": 1479,
+      "n_miss": 1396,
+      "miss_rate": 0.48556521739130437,
+      "counts": {
+        "T1_complete_miss": 264,
+        "T2_localization": 325,
+        "T3_low_confidence": 747,
+        "T4_nms_suppressed": 6,
+        "T5_match_ambiguity": 54
+      },
+      "ratios": {
+        "T1_complete_miss": 0.18911174785100288,
+        "T2_localization": 0.2328080229226361,
+        "T3_low_confidence": 0.5351002865329513,
+        "T4_nms_suppressed": 0.004297994269340974,
+        "T5_match_ambiguity": 0.03868194842406877
+      }
+    }
+  }
+}
