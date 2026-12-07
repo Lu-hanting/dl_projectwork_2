@@ -6,6 +6,8 @@
 
 ## 快速开始
 
+CityPersons 改进三的训练和评估请参见[复现指南](../01_开发文档/改进三_遮挡感知双框监督/REPRODUCE.md)。
+
 > 完整的命令手册、预期输出与已知陷阱见 **[USAGE.md](USAGE.md)**。
 
 ```powershell
