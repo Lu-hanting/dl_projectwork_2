@@ -1,0 +1,8 @@
+# 实验结果分类说明
+
+每个实验按 `results/`（数据与结果汇总）、`figures/`（图表及绘图脚本）和 `reports/`（实验报告）组织。
+
+- `漏检分析实验/`：未经目标数据集微调的 Penn-Fudan 与 CityPersons 漏检分析。现有汇总保存在 `reports/`；数据和图表目录暂为空。
+- `CityPersons数据集微调实验/`：YOLO11n、s、m、l 的微调与零样本对照。`results/citypersons_logs/` 按模型和 `finetune_640`、`zero_shot` 区分记录；`figures/plot_data/` 保存绘图所需数据。
+
+零样本对照未进行目标数据集微调；不同实验的具体设置见各自报告。
