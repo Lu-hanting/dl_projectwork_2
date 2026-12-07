@@ -17,4 +17,6 @@
 
 先阅读作业要求和计划，再参考 `01_开发文档/2 第一部分实验说明.md`、`04 实验结果分析/CityPersons数据集微调实验/reports/第一部分技术报告.md` 和 `04 实验结果分析/`。工程运行方式见 `05 pedestrian_yolo/README.md` 与 `CITYPERSONS.md`。CityPersons 原始数据和模型权重需按工程说明配置。
 
+改进二为 YOLO11s 增加 P2 小目标检测头。见[开发与复现说明](01_开发文档/改进二_P2小目标检测头/README.md)和[CityPersons 漏检分析](04%20实验结果分析/改进二_P2小目标检测头/reports/P2_640_漏检分析.md)。
+
 改进三的代码、运行环境和复现命令见[改进三开发说明](01_开发文档/改进三_遮挡感知双框监督/README.md)，实验对照见[第 1 次重遮挡对照结果](04%20实验结果分析/改进三_遮挡感知双框监督/reports/experiment_run_1_key_findings.md)。
