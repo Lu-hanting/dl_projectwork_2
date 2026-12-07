@@ -84,29 +84,34 @@ def run_inference(
         verbose=verbose, max_det=MAX_DET_FULL, classes=classes,
     )
 
+    path_strs = list(map(str, image_paths))
+    bs = max(int(batch), 1)
+    images: Dict[str, Dict] = {}
+
     t0 = time.time()
-    res_post = model.predict(list(map(str, image_paths)), iou=iou_post, **common)
+    for start in range(0, len(path_strs), bs):
+        chunk_paths = image_paths[start : start + bs]
+        chunk_strs = path_strs[start : start + bs]
+        res_post = model.predict(chunk_strs, iou=iou_post, **common)
+        for p_img, r in zip(chunk_paths, res_post):
+            h, w = r.orig_shape[:2]
+            images[p_img.stem] = {
+                "path": str(p_img),
+                "width": int(w), "height": int(h),
+                "post": _as_xyxy(r),
+            }
     t_post = time.time() - t0
 
-    res_pre = None
     t_pre = 0.0
     if capture_pre:
         t1 = time.time()
-        res_pre = model.predict(list(map(str, image_paths)), iou=iou_pre, **common)
+        for start in range(0, len(path_strs), bs):
+            chunk_paths = image_paths[start : start + bs]
+            chunk_strs = path_strs[start : start + bs]
+            res_pre = model.predict(chunk_strs, iou=iou_pre, **common)
+            for p_img, r in zip(chunk_paths, res_pre):
+                images[p_img.stem]["pre"] = _as_xyxy(r)
         t_pre = time.time() - t1
-
-    images: Dict[str, Dict] = {}
-    for i, r in enumerate(res_post):
-        stem = image_paths[i].stem
-        h, w = r.orig_shape[:2]
-        rec = {
-            "path": str(image_paths[i]),
-            "width": int(w), "height": int(h),
-            "post": _as_xyxy(r),
-        }
-        if res_pre is not None:
-            rec["pre"] = _as_xyxy(res_pre[i])
-        images[stem] = rec
 
     n_post = sum(len(v["post"]["boxes"]) for v in images.values())
     # 未采集 pre 时用 None（而非 -1）：调用方据此判断"pre 是否可用"，
